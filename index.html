@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Portofolio Saya</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Poppins, Arial, sans-serif;
+        background: #0b0f19;
+        color: white;
+        scroll-behavior: smooth;
+    }
+
+    /* HEADER DESIGN */
+    header {
+        padding: 200px 20px 240px;
+        text-align: center;
+        background: linear-gradient(145deg, #0b0f19, #1a243b);
+        position: relative;
+    }
+    header h1 {
+        font-size: 55px;
+        margin: 0;
+        animation: fadeDown 1.2s ease;
+    }
+    header p {
+        font-size: 22px;
+        margin: 15px 0 35px;
+        color: #cbd5e1;
+        animation: fadeDown 1.7s ease;
+    }
+    @keyframes fadeDown {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn {
+        background: #e6b800;
+        color: black;
+        padding: 16px 32px;
+        font-size: 20px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: 600;
+        animation: fadeDown 2s ease;
+    }
+    .btn:hover { background: #ffe37a; transform: translateY(-2px); }
+
+    /* SECTION */
+    section {
+        padding: 100px 25px;
+        max-width: 1050px;
+        margin: auto;
+        opacity: 0;
+        transform: translateY(40px);
+        transition: 0.8s ease;
+    }
+    section.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    h2 {
+        font-size: 35px;
+        color: #ffd369;
+        border-left: 7px solid #e6b800;
+        padding-left: 14px;
+        margin-bottom: 35px;
+    }
+
+    /* GRID CARD */
+    .grid {
+        display: grid;
+        gap: 22px;
+    }
+    .card {
+        background: #121a29;
+        padding: 30px;
+        border-radius: 12px;
+        transition: 0.35s;
+        border: 1px solid transparent;
+    }
+    .card:hover {
+        transform: translateY(-6px);
+        border: 1px solid #ffd369;
+        box-shadow: 0 0 18px rgba(255, 211, 105, 0.2);
+    }
+    @media(min-width: 700px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media(min-width: 1000px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+    /* FOOTER */
+    footer {
+        text-align: center;
+        padding: 30px;
+        margin-top: 50px;
+        color: #a7b4c9;
+        font-size: 15px;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Halo, Saya Marvell</h1>
+    <p>Pelajar yang ingin menjadi Web Developer</p>
+    <button onclick="scrollToSection('tentang')" class="btn">Mulai Jelajahi</button>
+</header>
+
+<section id="tentang">
+    <h2>Tentang Saya</h2>
+    <div class="card">
+        Saya bernama <b>Marvel Manikome</b>. Saya adalah pelajar yang tertarik dengan dunia teknologi,
+        terutama web development. Saya senang mempelajari hal baru dan mengembangkan kreativitas pada desain website.
+    </div>
+</section>
+
+<section id="skills">
+    <h2>Keahlian</h2>
+    <div class="grid">
+        <div class="card">HTML — Struktur Website</div>
+        <div class="card">CSS — Layout & Desain</div>
+        <div class="card">JavaScript — Interaksi Website</div>
+        <div class="card">UI Design — Layout & Visual</div>
+        <div class="card">Responsive Design — Cocok HP & Laptop</div>
+        <div class="card">Problem Solving</div>
+    </div>
+</section>
+
+<section id="projek">
+    <h2>Projek Saya</h2>
+    <div class="grid">
+        <div class="card">Website Profil Sekolah</div>
+        <div class="card">Landing Page Toko Online</div>
+        <div class="card">Website Portofolio</div>
+        <div class="card">Halaman Login UI</div>
+        <div class="card">Dashboard Mini</div>
+        <div class="card">Katalog Produk</div>
+    </div>
+</section>
+
+<section id="kontak">
+    <h2>Kontak</h2>
+    <div class="card">
+        Email : <b>marvelmanikome@gmail.com</b><br><br>
+        Instagram : <b>@itsv3ll_</b><br><br>
+        WA / Telepon : <b>08xxxxxxxxxx</b>
+    </div>
+</section>
+
+<footer>
+    © 2025 Portofolio Marvel Manikome
+</footer>
+
+<script>
+function scrollToSection(id) {
+    const element = document.getElementById(id);
+    const start = window.pageYOffset;
+    const end = element.offsetTop;
+    const duration = 1100;
+    let startTime = null;
+
+    function animation(currentTime) {
+        if (!startTime) startTime = currentTime;
+        const timeElapsed = currentTime - startTime;
+        const run = ease(timeElapsed, start, end - start, duration);
+        window.scrollTo(0, run);
+        if (timeElapsed < duration) requestAnimationFrame(animation);
+    }
+    function ease(t, b, c, d) {
+        t /= d / 2;
+        if (t < 1) return c / 2 * t * t + b;
+        t--;
+        return -c / 2 * (t * (t - 2) - 1) + b;
+    }
+    requestAnimationFrame(animation);
+}
+
+/* Fade in saat di-scroll */
+const sections = document.querySelectorAll("section");
+window.addEventListener("scroll", () => {
+    sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if (top < window.innerHeight - 120) sec.classList.add("show");
+    });
+});
+</script>
+
+</body>
+</html>
